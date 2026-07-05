@@ -1,0 +1,30 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025
+ -->
+{% extends 'layout.html' %}
+
+{% block title %}Stores{% endblock %}
+
+{% block content %}
+<div class="products-container">
+    <h1>Stores List</h1>
+    
+    <table class="products-table">
+        <tbody>
+            {% for store in stores %}
+                {% set store_id = store.id.split(':')[-1] %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('display_store', id=store_id) }}" 
+                           class="table-link">
+                            Store {{ store_id }}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025
+ -->
+{% extends 'layout.html' %}
+
+{% block title %}Store Details{% endblock %}
+
+{% block content %}
+<div class="table-container">
+    {% set store_id = store.id.split(':')[-1] %}
+    <h1>Store {{ store_id }}</h1>
+    
+    <div class="store-info">
+        <div class="store-details">
+            <h2>{{ store.name.value }}</h2>
+            
+            <div class="address-details">
+                <p><strong>Address:</strong></p>
+                <p>{{ store.address.value.streetAddress }}</p>
+                <p>{{ store.address.value.postalCode }} {{ store.address.value.addressLocality }}</p>
+                <p>{{ store.address.value.addressRegion }}</p>
+            </div>
+
+            <div class="coordinates">
+                <p><strong>Coordinates:</strong></p>
+                <p>{{ store.location.value.coordinates[0]|round(4) }},</p>
+                <p>{{ store.location.value.coordinates[1]|round(4) }}</p>
+            </div>
+        </div>
+
+        <div class="store-map">
+            <h2>Store Location</h2>
+            <img src="https://tile.openstreetmap.org/{{ zoom }}/{{ xtile }}/{{ ytile }}.png" 
+                 alt="Store location map"
+                 class="osm-tile">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h2>Inventory Overview</h2>
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Shelf</th>
+                    <th>On Shelf</th>
+                    <th>In Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in inventory_items %}
+                <tr>
+                    {% set product_id = item.refProduct.split(':')[-1] %}
+                    {% set shelf_id = item.refShelf.split(':')[-1] %}
+                    
+                    <td>
+                        <a href="{{ url_for('display_product', id=product_id) }}" 
+                           class="table-link">
+                            Product {{ product_id }}
+                        </a>
+                    </td>
+                    <td>Shelf {{ shelf_id }}</td>
+                    <td>{{ item.shelfCount }}</td>
+                    <td>{{ item.stockCount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

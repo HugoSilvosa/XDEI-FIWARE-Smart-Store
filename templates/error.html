@@ -1,0 +1,16 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025
+ -->
+
+{% extends "layout.html" %}
+
+{% block content %}
+    <h1>Error {{ error_code }}</h1>
+    <p>{{ message }}</p>
+    <a href="{{ url_for('home') }}">Return to main page</a>
+{% endblock %}
+
+
+

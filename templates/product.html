@@ -1,0 +1,55 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025
+ -->
+
+{% extends 'layout.html' %}
+
+{% block title %}Product{% endblock %}
+
+{% block content %}
+<div class="product-details">
+    {% set id_items = product.id.split(':') %}
+    <h1>{{ product.name.value }}</h1>
+    
+    <div class="product-info">
+        <p><strong>Product ID:</strong> {{ id_items[3] }}</p>
+        <p><strong>Size:</strong> {{ product.size.value }}</p>
+        <p><strong>Price:</strong> ${{ product.price.value }}</p>
+    </div>
+
+    <div class="table-container">
+        <h2>Inventory Distribution</h2>
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>Store</th>
+                    <th>Shelf</th>
+                    <th>On Shelf</th>
+                    <th>In Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inventory_item in inventory_items %}
+                <tr>
+                    {% set store_id_full = inventory_item.refStore %}
+                    {% set store_id_short = store_id_full.split(':')[-1] %}
+                    {% set shelf_id = inventory_item.refShelf.split(':')[-1] %}
+                    
+                    <td>
+                        <a href="{{ url_for('display_store', id=store_id_short) }}" 
+                           class="table-link">
+                            Store {{ store_id_short }}
+                        </a>
+                    </td>
+                    <td>Shelf {{ shelf_id }}</td>
+                    <td>{{ inventory_item.shelfCount }}</td>
+                    <td>{{ inventory_item.stockCount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

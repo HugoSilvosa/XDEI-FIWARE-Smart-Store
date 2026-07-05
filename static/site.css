@@ -1,0 +1,420 @@
+/* 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025 
+*/
+ 
+/* static/site.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+nav {
+    background-color: #333;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    display: inline-block;
+    font-size: 18px;
+}
+
+nav a:hover {
+    background-color: #575757;
+    border-radius: 5px;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+    overflow: hidden;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: #333;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: #333;
+    color: white;
+    margin-top: 20px;
+}
+
+
+
+/*estilo para imágenes*/
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+img {
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+ /* Estilos para home.html */
+ 
+.home-main {
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: center;
+    padding: 20px;
+}
+
+.main-logo {
+    width: 150px;
+    margin-bottom: 1.5rem;
+}
+
+.main-title {
+    color: #2c3e50;
+    font-size: 2rem;
+    margin: 1rem 0 2rem 0;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #3498db;
+    display: inline-block;
+}
+
+.diagram-image {    
+    width: 100%;
+    max-width: 400px;
+    margin-top: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 1.5rem;
+    }
+    
+    .diagram-image {
+        max-width: 100%;
+    }
+}
+
+
+
+/* Estilos about.html */
+
+
+.about {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 20px;
+}
+
+.about h2 {
+    color: #2c3e50;
+    margin-top: 1.5rem;
+}
+
+.about ul {
+    padding-left: 1.2rem;
+    list-style-type: none;
+}
+
+
+
+
+/* Estilos para el listado de productos (y stores) products.html (stores.html) */
+
+.table-container {
+    margin: 2rem auto;
+    width: 80%;
+    max-width: 1000px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+.products-table {
+    width: 100%;
+    max-width: 600px;
+    margin: 1rem auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.products-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    text-align: center;
+}
+
+.table-link {
+    text-decoration: none;
+    color: #6188ae;
+    font-weight: 500;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.table-link:hover {
+    color: #3498db;
+    transform: translateX(10px);
+}
+
+@media (max-width: 480px) {
+    .products-table {
+        box-shadow: none;
+        background: transparent;
+    }
+    
+    .products-table td {
+        background: white;
+        margin: 5px 0;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+}
+
+
+/* Tablas de inventario products y stores */
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.inventory-table th {
+    background-color: #2c3e50;
+    color: white;
+    padding: 12px;
+    text-align: center;
+}
+
+.inventory-table td {
+    padding: 10px;
+    border-bottom: 1px solid #ecf0f1;
+    text-align: center;
+}
+
+.inventory-table tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+/* Estilos para product.html */
+
+
+.product-info {
+    text-align: center;
+    margin: 2rem 0;
+    font-size: 1.1em;
+}
+
+.product-info p {
+    margin: 0.5rem 0;
+}
+
+
+
+
+/* Estilos  para store.html */
+
+.store-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.store-details {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+
+.address-details p:not(:first-child),
+.coordinates p:not(:first-child) {
+    margin-left: 1.5rem;
+    color: #666;
+}
+
+.coordinates {
+    margin-top: 1.5rem;
+}
+
+
+
+/* Mapa OSM */
+
+
+.store-map {
+    margin: 2rem 0;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.osm-tile {
+    width: 85%;
+    height: 400px;  
+    object-fit: cover;
+}
+
+
+
+
+/*Suscriptions*/
+
+  
+  .table-sub-container {
+    margin: 2rem auto;
+    width: 80%;
+    max-width: 1000px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sub-table thead th,
+  .inventory-sub-table thead th {
+    /* re‑usa para inventories */
+    background: #2c3e50;
+    /* azul oscuro */
+    color: #fff;
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .sub-table {
+    width: 100%;
+    max-width: 800px;
+    margin: 1rem auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sub-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    text-align: center;
+  }
+  
+  .table-sub-link {
+    text-decoration: none;
+    color: #6188ae;
+    font-weight: 500;
+    display: block;
+    transition: all 0.2s ease;
+  }
+  
+  .table-sub-link:hover {
+    color: #3498db;
+    transform: translateX(10px);
+  }
+  
+  @media (max-width: 480px) {
+    .sub-table {
+      box-shadow: none;
+      background: transparent;
+    }
+  
+    .sub-table td {
+      background: white;
+      margin: 5px 0;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+
+   /* Botón “Create … / + Create …” */
+   .button-link {
+    background: #23445a;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: background 0.25s ease, transform 0.15s ease;
+  }
+  
+  .button-link:hover {
+    background: #2a3136;
+    /* tono más oscuro al pasar el ratón */
+    transform: translateY(-2px);
+    /* ligero efecto “levantado” */
+  }
+  
+  /* icono dentro del botón (si se añade <i class="fas fa-plus">) */
+  .button-link i {
+    margin-right: 6px;
+  }
+ 
+
+  
+  /* Formularios */
+  
+  .form-box {
+    max-width: 600px;
+    margin: auto;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0 12px 0;
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  .checkbox-group label {
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .form-actions {
+    margin-top: 20px;
+  }
+  
+  .button-link {
+    background-color: #6d729e;
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }  
+
+
+
+  .grafana-embed iframe {
+    width: 100%;
+    height: 80vh;
+    border: none;
+  }
+  

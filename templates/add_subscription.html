@@ -1,0 +1,41 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 06/05/2025
+ -->
+
+ {% extends "layout.html" %}
+ {% block title %}Add Subscription{% endblock %}
+ {% block content %}
+ <h1>Add Subscription</h1>
+ 
+ <form method="post" class="form-box">
+ 
+     <label for="description">Description:</label>
+     <input class="form-control" type="text" id="description" name="description" required placeholder="Aggregate Door Status Events">
+ 
+     <label for="entities_id_pattern">Entities ID Pattern:</label>
+     <input class="form-control" type="text" id="entities_id_pattern" name="entities_id_pattern" required placeholder="urn:ngsi-ld:Door:.*">
+ 
+     <label for="condition_attrs">Condition Attrs (comma-separated):</label>
+     <input class="form-control" type="text" id="condition_attrs" name="condition_attrs" placeholder="state">
+ 
+     <label for="notif_http_url">Notification HTTP URL:</label>
+     <input class="form-control" type="url" id="notif_http_url" name="notif_http_url" required placeholder="http://localhost:8668/v2/notify">
+ 
+     <label for="notif_attrs">Notification Attributes (comma-separated):</label>
+     <input class="form-control" type="text" id="notif_attrs" name="notif_attrs" placeholder="state">
+ 
+     <label for="notif_metadata">Notification Metadata (comma-separated):</label>
+     <input class="form-control" type="text" id="notif_metadata" name="notif_metadata" placeholder="dateCreated, dateModified">
+ 
+     <label for="throttling">Throttling (seconds, optional):</label>
+     <input class="form-control" type="number" id="throttling" name="throttling" min="0" step="1" placeholder="5">
+ 
+     <div class="form-actions">
+         <button type="submit" class="button-link">Submit</button>
+         <button type="button" class="button-link cancel" onclick="window.history.back()">Cancel</button>
+     </div>
+ </form>
+ {% endblock %}
+ 

@@ -1,0 +1,30 @@
+<!-- 
+XDEI
+Hugo Silvosa y Sergio Castiñeiras
+Last modified 04/03/2025
+ -->
+{% extends 'layout.html' %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+<div class="products-container">
+    <h1>Product List</h1>
+    
+    <table class="products-table">
+        <tbody>
+            {% for product in products %}
+                {% set product_id = product.id.split(':')[-1] %}
+                <tr>
+                    <td>
+                        <a href="{{ url_for('display_product', id=product_id) }}" 
+                           class="table-link">
+                            Product {{ product_id }}
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
